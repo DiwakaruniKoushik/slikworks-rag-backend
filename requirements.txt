@@ -12,7 +12,7 @@ pydantic==2.10.3
 pydantic-settings==2.6.1
 
 # Voyage AI — embeddings (voyage-3-large, 1024 dims)
-voyageai==0.3.2
+voyageai==0.3.7
 
 # Pinecone — vector store
 pinecone==5.4.2
