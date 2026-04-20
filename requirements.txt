@@ -1,0 +1,24 @@
+# =============================================================================
+# SLIKWORKS RAG Service — requirements.txt
+# Python 3.12
+# =============================================================================
+
+# API framework (mirrors all SLIKWORKS backends)
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+
+# Config (mirrors HARA config.py pattern)
+pydantic==2.10.3
+pydantic-settings==2.6.1
+
+# Voyage AI — embeddings (voyage-3-large, 1024 dims)
+voyageai==0.3.2
+
+# Pinecone — vector store
+pinecone==5.4.2
+
+# HTTP client (used internally by Voyage + Pinecone SDKs)
+httpx==0.27.2
+
+# PDF parsing — used by ingestion script only
+pypdf==5.1.0
