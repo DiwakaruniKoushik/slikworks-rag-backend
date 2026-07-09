@@ -1,0 +1,61 @@
+# .github/workflows/ci.yml
+name: CI
+
+on:
+  push:
+    branches: [main, feature/collaboration]
+  pull_request:
+    branches: [main, feature/collaboration]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ===========================================================================
+  # FAST — unit + integration (everything except the security tier).
+  # Gates coverage (fail_under=90 lives in .coveragerc). No Docker: the Voyage
+  # and Pinecone singletons are faked at the module-global seam, so there is
+  # nothing to containerize.
+  # ===========================================================================
+  fast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-test.txt
+
+      - name: Run fast tests with coverage
+        run: pytest -m "not security" --cov=app --cov-report=term-missing
+
+  # ===========================================================================
+  # SECURITY — internal-secret auth posture specs. Separate job so a posture
+  # regression is legible in isolation. No coverage gating here.
+  # ===========================================================================
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-test.txt
+
+      - name: Run security tests
+        run: pytest -m security

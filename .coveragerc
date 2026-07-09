@@ -1,0 +1,21 @@
+# .coveragerc
+[run]
+branch = True
+source = app
+omit =
+    app/main.py
+    app/__init__.py
+    app/*/__init__.py
+    app/*/*/__init__.py
+
+[report]
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+show_missing = True
+skip_covered = False
+fail_under = 90
+
+[html]
+directory = htmlcov

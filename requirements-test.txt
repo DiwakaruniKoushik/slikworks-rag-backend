@@ -1,0 +1,11 @@
+# requirements-test.txt
+# Test-only deps for slikworks-rag-service. Install alongside requirements.txt:
+#     pip install -r requirements.txt -r requirements-test.txt
+
+pytest==8.3.4
+pytest-asyncio<0.25
+pytest-cov==6.0.0
+
+# httpx is already pinned in requirements.txt (0.27.2) — the Voyage/Pinecone
+# SDKs depend on it. ASGITransport for in-process route tests ships with it,
+# so no separate pin here (avoids a version fork against the app's transitive pin).
